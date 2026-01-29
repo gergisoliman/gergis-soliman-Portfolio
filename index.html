@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gergis Soliman | Mechanical Power Engineer</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0f172a', // Slate 900
+                        secondary: '#3b82f6', // Blue 500
+                        accent: '#f59e0b', // Amber 500
+                        mechanical: '#64748b', // Slate 500
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Exo 2', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* --- Custom Animations --- */
+
+        /* Floating Animation (Levitation) */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Gear Animations */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Single Large Gear Animation */
+        .gear-spin {
+            animation: spin-slow 20s linear infinite;
+        }
+
+        /* Tech Grid Background Pattern */
+        .bg-tech-grid {
+            background-image: linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Piston Hover Effect for Cards */
+        .hover-piston {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hover-piston:hover {
+            transform: translateY(-8px); /* Moves UP on hover */
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            border-color: #3b82f6;
+        }
+
+        /* Print Styles */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; color: black; }
+            a { text-decoration: none; color: black; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-secondary selection:text-white bg-tech-grid overflow-x-hidden">
+
+    <!-- Navigation - Fixed White Bar -->
+    <nav class="fixed top-0 w-full bg-white shadow-sm z-50 transition-all duration-300 px-6 md:px-12" id="navbar">
+        <div class="w-full">
+            <div class="flex justify-between items-center h-20">
+                <!-- Left Side: Logo (Clickable to go top) -->
+                <a href="#" class="flex-shrink-0 flex items-center group cursor-pointer hover:opacity-80 transition" data-aos="fade-right" data-aos-duration="800">
+                    <i class="fa-solid fa-gear text-secondary text-2xl mr-2 group-hover:animate-spin transition-all duration-700"></i>
+                    <span class="font-heading font-bold text-xl text-primary tracking-wide">Gergis Soliman <span class="text-secondary">Portfolio</span></span>
+                </a>
+                
+                <!-- Right Side: Navigation Links -->
+                <div class="hidden md:flex space-x-8 items-center" data-aos="fade-left" data-aos-duration="800" data-aos-delay="100">
+                    <a href="#about" class="text-slate-600 hover:text-secondary font-medium transition hover:translate-y-0.5 transform duration-200">About</a>
+                    <a href="#education" class="text-slate-600 hover:text-secondary font-medium transition hover:translate-y-0.5 transform duration-200">Education</a>
+                    <a href="#skills" class="text-slate-600 hover:text-secondary font-medium transition hover:translate-y-0.5 transform duration-200">Skills</a>
+                    <a href="#contact" class="px-5 py-2.5 bg-primary text-white rounded-md hover:bg-slate-800 transition shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:scale-105 active:scale-95 duration-200 font-semibold">Contact Me</a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="text-slate-600 hover:text-primary focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="hidden md:hidden bg-white border-t border-gray-100 absolute left-0 w-full shadow-lg" id="mobile-menu">
+            <div class="px-4 pt-2 pb-4 space-y-2">
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-secondary hover:bg-slate-50">About</a>
+                <a href="#education" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-secondary hover:bg-slate-50">Education</a>
+                <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-secondary hover:bg-slate-50">Skills</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-secondary font-bold bg-slate-50">Contact Me</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-primary text-white border-b-4 border-secondary">
+        <!-- Mechanical Background Elements - SINGLE GEAR -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none overflow-hidden">
+            
+            <!-- Single Large Gear in Top Right -->
+            <!-- Size: 450px for a bold background presence -->
+            <i class="fa-solid fa-gear absolute -top-32 -right-32 text-[450px] text-white gear-spin origin-center z-10"></i>
+            
+            <i class="fa-solid fa-wrench absolute bottom-10 left-10 text-[150px] text-white opacity-30 transform rotate-45"></i>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center lg:text-left lg:flex lg:items-center lg:justify-between">
+                <div class="lg:w-full text-center">
+                    <div class="flex items-center justify-center gap-2 mb-4" data-aos="fade-right" data-aos-delay="200">
+                         <!-- Icon for Power Engineering -->
+                         <i class="fa-solid fa-fire text-accent text-xl animate-pulse"></i>
+                         <!-- Title -->
+                         <h2 class="text-secondary font-bold tracking-widest uppercase text-xl md:text-2xl">Mechanical Power Engineering Student</h2>
+                    </div>
+                   
+                    <div class="mb-8 inline-block" data-aos="fade-up" data-aos-delay="400">
+                        <h1 class="text-4xl sm:text-5xl lg:text-7xl font-heading font-bold leading-tight">
+                            Hello, I'm <br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-blue-200 to-emerald-400">Gergis Soliman</span>
+                        </h1>
+                    </div>
+                    
+                    <p class="text-lg text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed" data-aos="fade-up" data-aos-delay="600">
+                        Motivated engineering student building a solid foundation in thermodynamics, fluid mechanics, and power generation systems.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-6 justify-center items-center" data-aos="fade-up" data-aos-delay="800">
+                        
+                        <!-- Highlighting the Save CV button as requested -->
+                        <a href="Gergis Soliman CV.pdf" download="Gergis Soliman CV.pdf" class="relative overflow-hidden group px-8 py-4 bg-accent text-slate-900 rounded-lg font-bold hover:bg-yellow-400 transition-all shadow-[0_0_20px_rgba(245,158,11,0.5)] hover:shadow-[0_0_30px_rgba(245,158,11,0.8)] flex items-center justify-center gap-2 transform hover:-translate-y-1 animate-pulse hover:animate-none border-2 border-yellow-300">
+                            <span class="absolute inset-0 w-full h-full bg-white/20 group-hover:bg-white/30 transition-all"></span>
+                            <i class="fa-solid fa-file-pdf text-xl"></i> 
+                            <span>Save CV as PDF</span>
+                        </a>
+
+                        <a href="#contact" class="px-8 py-4 bg-slate-800 border border-slate-600 text-white rounded-lg font-semibold hover:bg-slate-700 hover:border-slate-500 transition shadow-lg flex items-center justify-center gap-2 hover:-translate-y-1">
+                            <i class="fa-solid fa-paper-plane"></i> Get in Touch
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-heading font-bold text-primary mb-6 flex items-center justify-center gap-3">
+                    Professional Summary
+                </h2>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-8 shadow-lg border-b-4 border-secondary relative overflow-hidden transform transition hover:-translate-y-1 duration-300" data-aos="fade-up" data-aos-delay="200">
+                <p class="text-lg text-slate-600 leading-relaxed relative z-10 font-medium">
+                    I am a motivated Mechanical Power Engineering student currently building a solid academic foundation in <span class="font-semibold text-secondary bg-blue-50 px-1 rounded inline-block hover:scale-105 transition-transform cursor-default">thermodynamics</span>, <span class="font-semibold text-secondary bg-blue-50 px-1 rounded inline-block hover:scale-105 transition-transform cursor-default">fluid mechanics</span>, and <span class="font-semibold text-secondary bg-blue-50 px-1 rounded inline-block hover:scale-105 transition-transform cursor-default">mechanical engineering principles</span>. I am eager to expand my knowledge in power generation and energy systems and apply technical skills in a practical engineering environment.
+                </p>
+                <div class="mt-8 flex flex-wrap gap-4 border-t border-slate-100 pt-6 relative z-10">
+                    <div class="flex items-center gap-2 text-sm font-semibold text-slate-500 bg-slate-50 px-3 py-1 rounded-full border border-slate-200" data-aos="zoom-in" data-aos-delay="500">
+                        <i class="fa-solid fa-location-dot text-secondary"></i> Menoufia, Egypt
+                    </div>
+                    <div class="flex items-center gap-2 text-sm font-semibold text-slate-500 bg-slate-50 px-3 py-1 rounded-full border border-slate-200" data-aos="zoom-in" data-aos-delay="600">
+                        <i class="fa-solid fa-calendar text-secondary"></i> Expected Graduation: 2029
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-20 bg-slate-50 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row gap-12">
+                <!-- Title -->
+                <div class="md:w-1/3" data-aos="fade-right">
+                    <h2 class="text-3xl font-heading font-bold text-primary mb-4 flex items-center gap-3">
+                        <i class="fa-solid fa-graduation-cap text-secondary"></i> Education
+                    </h2>
+                    <p class="text-slate-500">My academic journey and qualifications.</p>
+                </div>
+                
+                <!-- Timeline Fixed Alignment -->
+                <div class="md:w-2/3">
+                    <div class="relative pl-8 space-y-12">
+                        <!-- Timeline Line (Centered) -->
+                        <div class="absolute top-0 bottom-0 left-[11px] w-1 bg-slate-200"></div>
+
+                        <!-- Education Item -->
+                        <div class="relative group" data-aos="fade-left" data-aos-delay="200">
+                            <!-- Timeline Dot (Centered exactly on the line) -->
+                            <span class="absolute left-0 top-0 h-6 w-6 rounded-full bg-white border-4 border-slate-300 group-hover:border-secondary group-hover:scale-125 transition-all duration-300 shadow-sm z-10"></span>
+                            
+                            <!-- Increased margin-left from ml-4 to ml-12 to prevent overlap -->
+                            <div class="ml-12">
+                                <span class="text-sm font-bold text-secondary tracking-wider uppercase mb-2 block bg-blue-50 w-fit px-2 py-0.5 rounded">Sep 2024 - Present</span>
+                                <h3 class="text-2xl font-bold text-primary group-hover:text-secondary transition-colors">Bachelor of Engineering in Mechanical Power Engineering</h3>
+                                <p class="text-lg text-slate-700 font-medium mt-1">Faculty of Engineering - Menoufia University</p>
+                                
+                                <!-- Grade Card -->
+                                <div class="mt-4 flex items-center gap-3">
+                                    <div class="inline-flex items-center bg-white px-4 py-2 rounded-lg shadow-sm border-l-4 border-emerald-500 hover:shadow-md transition-shadow">
+                                        <span class="font-bold text-primary mr-2">Cumulative Grade:</span> 
+                                        <span class="text-emerald-600 font-bold">Very Good</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-heading font-bold text-primary mb-4 flex items-center justify-center gap-3">
+                     <i class="fa-solid fa-tools text-secondary"></i> Skills & Expertise
+                </h2>
+                <div class="w-24 h-1 bg-gray-200 mx-auto rounded-full overflow-hidden">
+                    <div class="h-full bg-secondary w-1/2 animate-pulse"></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Technical Skills -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover-piston group relative overflow-hidden" data-aos="flip-left" data-aos-delay="100">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-blue-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+                    
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-14 h-14 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 shadow-sm group-hover:scale-110 transition-transform duration-300">
+                            <i class="fa-solid fa-compass-drafting text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-primary">Technical Skills</h3>
+                    </div>
+                    <div class="space-y-5">
+                        <div class="group/bar">
+                            <div class="flex justify-between mb-1">
+                                <span class="text-base font-medium text-slate-700 group-hover/bar:text-blue-600 transition-colors">SolidWorks</span>
+                                <span class="text-sm font-medium text-slate-500">Design</span>
+                            </div>
+                        </div>
+                        <div class="group/bar">
+                            <div class="flex justify-between mb-1">
+                                <span class="text-base font-medium text-slate-700 group-hover/bar:text-blue-600 transition-colors">AutoCAD</span>
+                                <span class="text-sm font-medium text-slate-500">2D Design</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soft Skills -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover-piston group relative overflow-hidden" data-aos="flip-left" data-aos-delay="300">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-emerald-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 shadow-sm group-hover:scale-110 transition-transform duration-300">
+                            <i class="fa-solid fa-users text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-primary">Soft Skills</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded text-slate-600 text-sm font-medium hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition-all hover:-translate-y-1 cursor-default">Communication</span>
+                        <span class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded text-slate-600 text-sm font-medium hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition-all hover:-translate-y-1 cursor-default">Leadership</span>
+                        <span class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded text-slate-600 text-sm font-medium hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition-all hover:-translate-y-1 cursor-default">Problem Solving</span>
+                        <span class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded text-slate-600 text-sm font-medium hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition-all hover:-translate-y-1 cursor-default">Teamwork</span>
+                        <span class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded text-slate-600 text-sm font-medium hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition-all hover:-translate-y-1 cursor-default">Time Management</span>
+                        <span class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded text-slate-600 text-sm font-medium hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition-all hover:-translate-y-1 cursor-default">Negotiation</span>
+                    </div>
+                </div>
+
+                <!-- Computer & Languages -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover-piston group relative overflow-hidden" data-aos="flip-left" data-aos-delay="500">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-amber-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-14 h-14 rounded-full bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-600 shadow-sm group-hover:scale-110 transition-transform duration-300">
+                            <i class="fa-solid fa-laptop-code text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-primary">Other Skills</h3>
+                    </div>
+                    
+                    <div class="mb-6 p-3 bg-slate-50 rounded-lg border border-slate-100 hover:bg-slate-100 transition-colors">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wide mb-2">Computer</h4>
+                        <div class="flex items-center gap-2 text-slate-700 font-medium">
+                            <i class="fa-brands fa-microsoft text-xl text-blue-500"></i>
+                            <span>Microsoft Office Suite</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wide mb-3 px-1">Languages</h4>
+                        <ul class="space-y-2">
+                            <li class="flex justify-between items-center text-slate-700 p-2 hover:bg-slate-50 rounded transition-colors border-l-2 border-transparent hover:border-amber-500">
+                                <span><i class="fa-solid fa-language mr-2 text-slate-400"></i>Arabic</span>
+                                <span class="text-xs bg-slate-200 px-2 py-0.5 rounded text-slate-600 font-bold">Native</span>
+                            </li>
+                            <li class="flex justify-between items-center text-slate-700 p-2 hover:bg-slate-50 rounded transition-colors border-l-2 border-transparent hover:border-blue-500">
+                                <span><i class="fa-solid fa-language mr-2 text-slate-400"></i>English</span>
+                                <span class="text-xs bg-blue-100 px-2 py-0.5 rounded text-blue-600 font-bold">Advanced</span>
+                            </li>
+                            <li class="flex justify-between items-center text-slate-700 p-2 hover:bg-slate-50 rounded transition-colors border-l-2 border-transparent hover:border-amber-500">
+                                <span><i class="fa-solid fa-language mr-2 text-slate-400"></i>German</span>
+                                <span class="text-xs bg-amber-100 px-2 py-0.5 rounded text-amber-600 font-bold">Beginner</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="bg-primary text-white pt-20 pb-10 border-t-4 border-secondary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
+                <div data-aos="fade-right">
+                    <h2 class="text-3xl font-heading font-bold mb-6 flex items-center gap-2">
+                        Let's Connect <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                    </h2>
+                    <p class="text-slate-400 mb-8 max-w-md">
+                        I am eager to apply my technical skills in a practical engineering environment. Feel free to reach out for internships, projects, or professional opportunities.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://linkedin.com/in/gergissoliman" target="_blank" class="w-12 h-12 rounded-lg bg-slate-800 flex items-center justify-center hover:bg-secondary hover:-translate-y-2 transition-all duration-300 border border-slate-700 shadow-lg group">
+                            <i class="fa-brands fa-linkedin-in text-xl group-hover:text-white text-slate-400"></i>
+                        </a>
+                        <a href="https://wa.me/201281485357" target="_blank" class="w-12 h-12 rounded-lg bg-slate-800 flex items-center justify-center hover:bg-green-600 hover:-translate-y-2 transition-all duration-300 border border-slate-700 shadow-lg group">
+                            <i class="fa-brands fa-whatsapp text-xl text-slate-400 group-hover:text-white"></i>
+                        </a>
+                        <a href="tel:+201281485357" class="w-12 h-12 rounded-lg bg-slate-800 flex items-center justify-center hover:bg-secondary hover:-translate-y-2 transition-all duration-300 border border-slate-700 shadow-lg group">
+                            <i class="fa-solid fa-phone text-xl text-slate-400 group-hover:text-white"></i>
+                        </a>
+                        <a href="mailto:gergissolimanrezkallah@gmail.com" class="w-12 h-12 rounded-lg bg-slate-800 flex items-center justify-center hover:bg-secondary hover:-translate-y-2 transition-all duration-300 border border-slate-700 shadow-lg group">
+                            <i class="fa-solid fa-envelope text-xl text-slate-400 group-hover:text-white"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-slate-800/50 p-8 rounded-2xl border border-slate-700 relative overflow-hidden" data-aos="fade-left">
+                    <!-- Decorative subtle grid -->
+                    <div class="absolute inset-0 bg-tech-grid opacity-10"></div>
+                    
+                    <div class="space-y-6 relative z-10">
+                        <!-- Phone with Link -->
+                        <div class="flex items-start gap-4 group">
+                            <div class="mt-1 w-10 h-10 rounded-lg bg-secondary/10 border border-secondary/20 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-colors duration-300 group-hover:scale-110">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider">Phone</h4>
+                                <a href="tel:+201281485357" class="text-lg font-medium hover:text-secondary transition block">+20 128 148 5357</a>
+                            </div>
+                        </div>
+
+                        <!-- WhatsApp Modified -->
+                        <div class="flex items-start gap-4 group">
+                            <div class="mt-1 w-10 h-10 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center justify-center text-green-500 group-hover:bg-green-600 group-hover:text-white transition-colors duration-300 group-hover:scale-110">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider">WhatsApp</h4>
+                                <a href="https://wa.me/201281485357" target="_blank" class="text-lg font-medium hover:text-green-400 transition block">+20 128 148 5357</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Email with Link -->
+                        <div class="flex items-start gap-4 group">
+                            <div class="mt-1 w-10 h-10 rounded-lg bg-secondary/10 border border-secondary/20 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-colors duration-300 group-hover:scale-110">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider">Email</h4>
+                                <a href="mailto:gergissolimanrezkallah@gmail.com" class="text-lg font-medium hover:text-secondary transition break-all block">gergissolimanrezkallah@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 group">
+                            <div class="mt-1 w-10 h-10 rounded-lg bg-secondary/10 border border-secondary/20 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-colors duration-300 group-hover:scale-110">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider">Location</h4>
+                                <p class="text-lg font-medium">Menoufia, Egypt</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-slate-500 text-sm">
+                <!-- Removed copyright and 'Engineered for Excellence' text -->
+                <div class="mt-2 md:mt-0 flex gap-4">
+                     
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS Animation Library JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            once: true, // Animation happens only once while scrolling down
+            offset: 100, // Offset (in px) from the original trigger point
+            duration: 800, // Duration of animation
+            easing: 'ease-out-cubic',
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            addEventListener('click', function (e) {
+                if(this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Removed shadow toggle script since navbar is always white/solid now
+    </script>
+</body>
+</html>
